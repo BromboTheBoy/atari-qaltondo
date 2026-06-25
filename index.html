@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Atari Qaltondo — Strategic Exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red:        #C8102E;
+    --red-lt:     #FCEDEF;
+    --green:      #1A7A4A;
+    --green-lt:   #E4F4EC;
+    --blue:       #1A5FD4;
+    --blue-lt:    #E4EDFC;
+    --yellow:     #C49A0A;
+    --yellow-lt:  #FDF6DC;
+    --ink:        #0F0F0F;
+    --ink2:       #3C3C3C;
+    --ink3:       #6B6B6B;
+    --border:     #E6E6E6;
+    --white:      #FFFFFF;
+    --offwhite:   #F8F8F6;
+    --radius:     10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo-block { display: flex; flex-direction: column; gap: 1px; }
+  .logo-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .logo-name .red { color: var(--red); }
+  .logo-sub {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+  }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink3);
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--red) !important;
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 7rem 3rem 6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow-pill {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .hero h1 .red   { color: var(--red); font-style: italic; }
+  .hero h1 .green { color: var(--green); }
+  .hero-right {}
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink2);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .hero-cred {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 1rem 1.25rem;
+    background: var(--offwhite);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 2rem;
+  }
+  .hero-cred p {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+  .hero-cred strong { color: var(--ink); font-weight: 600; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    padding: 15px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: opacity 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.15s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* ── THREE TRUTHS ── */
+  .truths {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .truth {
+    padding: 2.5rem 3rem;
+    border-right: 1px solid var(--border);
+  }
+  .truth:last-child { border-right: none; }
+  .truth-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .truth p { font-size: 13px; color: var(--ink3); line-height: 1.65; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 5.5rem 3rem;
+  }
+  .section + .section { border-top: 1px solid var(--border); }
+  .sec-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .sec-label span {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .sec-label::before {
+    content: '';
+    width: 20px;
+    height: 1.5px;
+  }
+  .label-red   span { color: var(--red); }
+  .label-red::before { background: var(--red); }
+  .label-green span { color: var(--green); }
+  .label-green::before { background: var(--green); }
+  .label-blue  span { color: var(--blue); }
+  .label-blue::before { background: var(--blue); }
+  .label-yellow span { color: var(--yellow); }
+  .label-yellow::before { background: var(--yellow); }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+  }
+  .sec-intro {
+    font-size: 1rem;
+    color: var(--ink2);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  /* ── FOR WHO ── */
+  .for-who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .fw-card {
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .fw-red    { background: var(--red-lt); }
+  .fw-green  { background: var(--green-lt); }
+  .fw-blue   { background: var(--blue-lt); }
+  .fw-yellow { background: var(--yellow-lt); }
+  .fw-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .fw-card p { font-size: 13.5px; color: var(--ink2); line-height: 1.7; }
+  .fw-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    color: #fff;
+  }
+  .ft-red    { background: var(--red); }
+  .ft-green  { background: var(--green); }
+  .ft-blue   { background: var(--blue); }
+  .ft-yellow { background: var(--yellow); }
+
+  .not-for {
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .not-for-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+  .not-for p { font-size: 13.5px; color: var(--ink3); line-height: 1.7; }
+
+  /* ── HOW I WORK ── */
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .how-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.15s;
+  }
+  .how-card:hover { border-color: var(--ink); }
+  .how-step {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+  .hs-red    { color: var(--red); }
+  .hs-blue   { color: var(--blue); }
+  .hs-green  { color: var(--green); }
+  .hs-yellow { color: var(--yellow); }
+  .how-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .how-card p { font-size: 13.5px; color: var(--ink2); line-height: 1.7; }
+  .how-pill {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .hp-red    { background: var(--red-lt);    color: var(--red); }
+  .hp-blue   { background: var(--blue-lt);   color: var(--blue); }
+  .hp-green  { background: var(--green-lt);  color: var(--green); }
+  .hp-yellow { background: var(--yellow-lt); color: var(--yellow); }
+
+  /* ── MY OWN VENTURES ── */
+  .ventures-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .venture-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .v-header {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .vh-red    { background: var(--red);    color: #fff; }
+  .vh-blue   { background: var(--blue);   color: #fff; }
+  .vh-green  { background: var(--green);  color: #fff; }
+  .vh-yellow { background: var(--yellow); color: #fff; }
+  .v-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .v-header span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .v-body { padding: 1.25rem 1.5rem; }
+  .v-body p { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+  .v-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .vl-red    { color: var(--red); }
+  .vl-blue   { color: var(--blue); }
+  .vl-green  { color: var(--green); }
+  .vl-yellow { color: var(--yellow); }
+
+  /* ── DEMOS ── */
+  .demos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .demo-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .demo-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .demo-band {
+    height: 6px;
+  }
+  .db-red    { background: var(--red); }
+  .db-blue   { background: var(--blue); }
+  .db-green  { background: var(--green); }
+  .db-yellow { background: var(--yellow); }
+  .demo-body { padding: 1.25rem 1.5rem 1.5rem; flex: 1; }
+  .demo-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .demo-body p { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+  .demo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dl-red    { color: var(--red); }
+  .dl-blue   { color: var(--blue); }
+  .dl-green  { color: var(--green); }
+  .dl-yellow { color: var(--yellow); }
+
+  /* ── PULLQUOTE ── */
+  .pq-section {
+    background: var(--offwhite);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .pq-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 4px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .pq-rule {
+    width: 4px;
+    height: 100%;
+    min-height: 120px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--red) 0%, var(--yellow) 40%, var(--green) 70%, var(--blue) 100%);
+  }
+  .pq-inner blockquote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .pq-inner cite {
+    display: block;
+    margin-top: 1.25rem;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--ink3);
+    font-weight: 500;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 5.5rem 3rem 7rem;
+  }
+  .cta-block {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-block::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--red), var(--yellow), var(--green), var(--blue));
+  }
+  .cta-left h2 { margin-bottom: 0.75rem; }
+  .cta-left p { font-size: 1rem; color: var(--ink2); max-width: 420px; line-height: 1.75; }
+  .cta-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .cta-note { font-size: 11.5px; color: var(--ink3); text-align: right; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--ink3);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer a { color: var(--ink3); text-decoration: none; transition: color 0.15s; }
+  footer a:hover { color: var(--red); }
+  .footer-links { display: flex; gap: 1.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding: 4rem 1.5rem 3.5rem; }
+    .hero-body { grid-template-columns: 1fr; gap: 2rem; }
+    .section { padding: 4rem 1.5rem; }
+    .truths { grid-template-columns: 1fr; }
+    .truth { border-right: none; border-bottom: 1px solid var(--border); }
+    .truth:last-child { border-bottom: none; }
+    .for-who-grid, .how-grid, .demos-grid, .ventures-grid { grid-template-columns: 1fr; }
+    .cta-block { grid-template-columns: 1fr; padding: 2.5rem 1.75rem; }
+    .cta-right { align-items: flex-start; }
+    .pq-inner { padding: 3rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-block">
+    <div class="logo-name">Dr. Atari <span class="red">Qaltondo.</span></div>
+    <div style="font-family:'Inter',sans-serif;font-size:8.5px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-top:2px;">A Palilia Lab Creation</div>
+  </div>
+  <div class="nav-links">
+    <a href="#who">Who this is for</a>
+    <a href="#how">How it works</a>
+    <a href="#ventures">Ventures</a>
+    <a href="#contact" class="nav-cta">Start a conversation</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="eyebrow-pill">Innovation Consultant · Nairobi</div>
+  </div>
+  <div class="hero-body">
+    <div>
+      <h1>I turn big ideas into<br><span class="red">working products</span><br>before anyone wastes money.</h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">
+        I help high performers figure out which ideas are worth building — 
+        then build them fast enough to know if they're solid.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start a conversation &rarr;</a>
+        <a href="#how" class="btn-ghost">See how it works</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THREE TRUTHS -->
+<div class="truths">
+  <div class="truth">
+    <div class="truth-num" style="color:var(--red);">48hrs</div>
+    <p>From a raw idea to a working, testable product — real enough to show anyone</p>
+  </div>
+  <div class="truth">
+    <div class="truth-num" style="color:var(--green);">Tailored</div>
+    <p>Every exploration is built around who you are — not a generic framework applied to your name</p>
+  </div>
+  <div class="truth">
+    <div class="truth-num" style="color:var(--blue);">Zero waste</div>
+    <p>No money spent on the wrong thing. We find out fast if an idea is right before you commit</p>
+  </div>
+</div>
+
+<!-- WHO THIS IS FOR -->
+<div class="section" id="who">
+  <div class="sec-label label-red"><span>Who this is for</span></div>
+  <h2>People who are excellent<br>at one thing and ready<br>for what comes next.</h2>
+  <p class="sec-intro">
+    My work is for high performers at an inflection point — not a crisis, but a question.
+    The question is usually some version of: <em>what else can I build that feels like me?</em>
+  </p>
+
+  <div class="for-who-grid">
+    <div class="fw-card fw-red">
+      <h3>Athletes approaching<br>or past their peak</h3>
+      <p>
+        You've spent a decade becoming extraordinary at your sport. Now you're ready 
+        to build something off the court or field — a brand, a business, a platform — 
+        that reflects who you actually are, not just what you've done.
+      </p>
+      <span class="fw-tag ft-red">Sport &amp; identity transition</span>
+    </div>
+    <div class="fw-card fw-blue">
+      <h3>Professionals ready to<br>branch into new territory</h3>
+      <p>
+        Lawyers, doctors, executives, creatives — people who've achieved genuine mastery 
+        in a field and have ideas they've been carrying for years. You want to explore 
+        without embarrassment, build without chaos, and move without burning what you've built.
+      </p>
+      <span class="fw-tag ft-blue">Professional diversification</span>
+    </div>
+    <div class="fw-card fw-green">
+      <h3>Diaspora founders with<br>a story worth telling</h3>
+      <p>
+        You sit at the intersection of cultures, communities, and contexts that most 
+        builders don't understand. That intersection is an opportunity. I help you 
+        turn the specificity of your experience into something real and buildable.
+      </p>
+      <span class="fw-tag ft-green">Cultural venture building</span>
+    </div>
+    <div class="fw-card fw-yellow">
+      <h3>Thinkers who want to<br>become makers</h3>
+      <p>
+        You've read everything. You've thought about this for years. What you haven't 
+        done is built it — because the gap between idea and product feels too large, 
+        too technical, or too risky. I close that gap.
+      </p>
+      <span class="fw-tag ft-yellow">Idea to execution</span>
+    </div>
+  </div>
+
+  <div class="not-for" style="margin-top: 10px;">
+    <div class="not-for-label">Not for</div>
+    <p>
+      This isn't for people who want a website built or a pitch deck designed. 
+      It's not for those in a hurry to launch before they've thought clearly. 
+      And it's not for anyone who wants a template applied to their situation — 
+      every engagement starts from who you are, not from a standard playbook.
+    </p>
+  </div>
+</div>
+
+<!-- PULLQUOTE -->
+<div class="pq-section">
+  <div class="pq-inner">
+    <div class="pq-rule"></div>
+    <div>
+      <blockquote>
+        "Most people don't fail because they lack ideas. They fail because they 
+        build the wrong idea — or the right idea in a way that doesn't feel like them. 
+        Both problems are solvable."
+      </blockquote>
+      <cite>— Dr. Atari Qaltondo</cite>
+    </div>
+  </div>
+</div>
+
+<!-- HOW I WORK -->
+<div class="section" id="how">
+  <div class="sec-label label-blue"><span>How it works</span></div>
+  <h2>A structured exploration.<br>Not a rigid process.</h2>
+  <p class="sec-intro">
+    Four stages, each with a real output you can hold. The pace adapts to you — 
+    but the rigour doesn't.
+  </p>
+
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-step hs-red">First</div>
+      <h3>We understand who you are</h3>
+      <p>
+        Before we touch an idea, I need to understand the person behind it. 
+        Your values, your constraints, your definition of success, what you're 
+        afraid of, and what genuinely excites you. This shapes everything that follows.
+      </p>
+      <span class="how-pill hp-red">↳ Personal exploration brief</span>
+    </div>
+    <div class="how-card">
+      <div class="how-step hs-blue">Second</div>
+      <h3>We find the right idea</h3>
+      <p>
+        Most people already have the idea — they just haven't tested whether it's 
+        right for them or right for the market. I help you evaluate quickly: 
+        is this worth building, and is it worth you building it?
+      </p>
+      <span class="how-pill hp-blue">↳ Opportunity assessment</span>
+    </div>
+    <div class="how-card">
+      <div class="how-step hs-green">Third</div>
+      <h3>We build something real</h3>
+      <p>
+        Not a plan. Not a presentation. A working product in 48 hours — 
+        something you can put in front of real people and learn from immediately. 
+        Proof that the idea is more than a thought.
+      </p>
+      <span class="how-pill hp-green">↳ Live prototype on Vercel</span>
+    </div>
+    <div class="how-card">
+      <div class="how-step hs-yellow">Fourth</div>
+      <h3>We plan the launch</h3>
+      <p>
+        A practical go-to-market built around your life — your time, your audience, 
+        your risk appetite. Not what would work in theory. What will work for you, 
+        specifically, given everything else you're carrying.
+      </p>
+      <span class="how-pill hp-yellow">↳ Personal launch plan</span>
+    </div>
+  </div>
+</div>
+
+<!-- MY VENTURES -->
+<div class="section" id="ventures">
+  <div class="sec-label label-green"><span>My own ventures</span></div>
+  <h2>I practice what<br>I teach.</h2>
+  <p class="sec-intro">
+    These aren't client projects. They're my own innovative solutions — built using the same process 
+    I use with everyone I work with. Each one began as an idea I stress-tested against 
+    my own frameworks before committing.
+  </p>
+
+  <div class="ventures-grid">
+    <div class="venture-card">
+      <div class="v-header vh-blue">
+        <h3>Chendeleza Africa</h3>
+        <span>Sports Technology</span>
+      </div>
+      <div class="v-body">
+        <p>A sports technology startup building player development solutions — tools and systems that help athletes grow, perform, and understand themselves at a deeper level.</p>
+        <a href="#" class="v-link vl-blue">Explore &rarr;</a>
+      </div>
+    </div>
+    <div class="venture-card">
+      <div class="v-header vh-yellow">
+        <h3>AKAI Institute</h3>
+        <span>Sports &amp; Creative Arts</span>
+      </div>
+      <div class="v-body">
+        <p>A sports and creative arts institute built around research, performance, community engagement, and culture — where athletic excellence and artistic expression inform each other.</p>
+        <a href="#" class="v-link vl-yellow">Explore &rarr;</a>
+      </div>
+    </div>
+    <div class="venture-card">
+      <div class="v-header vh-green">
+        <h3>BALL HAUS</h3>
+        <span>Fan Engagement</span>
+      </div>
+      <div class="v-body">
+        <p>A fan engagement system rooted in hobbies and interests — designed to help people connect with themselves and with each other, beyond the game.</p>
+        <a href="#" class="v-link vl-green">Explore &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE DEMOS -->
+<div class="section" id="demos">
+  <div class="sec-label label-yellow"><span>Live demos</span></div>
+  <h2>Things I've built.<br>You can use them now.</h2>
+  <p class="sec-intro">
+    Working prototypes — live on Vercel. Each one started as a conversation 
+    and became a real product in under a week.
+  </p>
+
+  <div class="demos-grid">
+    <a href="#" class="demo-card">
+      <div class="demo-band db-green"></div>
+      <div class="demo-body">
+        <h3>AKAI FC</h3>
+        <p>A fan-owned football club concept that demonstrates the real effects of grassroots football development — from community to competition.</p>
+        <span class="demo-link dl-green">View live demo &rarr;</span>
+      </div>
+    </a>
+    <a href="#" class="demo-card">
+      <div class="demo-band db-yellow"></div>
+      <div class="demo-body">
+        <h3>Supa Dishi</h3>
+        <p>A nutrition solution ensuring that BALL HAUS members, AKAI athletes, and Chendeleza players have access to the right energy building blocks.</p>
+        <span class="demo-link dl-yellow">View live demo &rarr;</span>
+      </div>
+    </a>
+    <a href="#" class="demo-card">
+      <div class="demo-band db-red"></div>
+      <div class="demo-body">
+        <h3>Ikigai Entrepreneurship</h3>
+        <p>A guided journey of building an enterprise that suits the founder's lifestyle — where purpose, skill, market, and passion converge.</p>
+        <span class="demo-link dl-red">View live demo &rarr;</span>
+      </div>
+    </a>
+    <a href="#" class="demo-card">
+      <div class="demo-band db-blue"></div>
+      <div class="demo-body">
+        <h3>Equatorial Polar Bear</h3>
+        <p>A personalised tours and travel solution for travellers who want immersive, memorable experiences of Africa — on their own terms.</p>
+        <span class="demo-link dl-blue">View live demo &rarr;</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-block" style="background:var(--red); border-color:var(--red);">
+    <div class="cta-left">
+      <h2 style="color:#fff;">Let's figure out<br>what you should<br>build next.</h2>
+      <p style="color:rgba(255,255,255,0.75);">
+        One conversation. I'll ask the questions most people haven't asked you, 
+        and we'll leave with more clarity than you came in with — whether we 
+        work together or not.
+      </p>
+    </div>
+    <div class="cta-right">
+      <a href="mailto:atari@qaltondo.com" style="background:#fff; color:var(--red); padding:15px 28px; border-radius:4px; text-decoration:none; font-size:15px; font-weight:700; white-space:nowrap;">Start a conversation &rarr;</a>
+      <span class="cta-note" style="color:rgba(255,255,255,0.55);">No pitch. No agenda. Just clarity.</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 Dr. Atari Qaltondo · Nairobi, Kenya · A Palilia Lab Creation</div>
+  <div class="footer-links">
+    <a href="mailto:atari@qaltondo.com">atari@qaltondo.com</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Twitter / X</a>
+  </div>
+</footer>
+
+</body>
+</html>
